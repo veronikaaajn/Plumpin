@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plumpin - Rental Alat Baking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #fff;
+            padding-bottom: 80px;
+        }
+        
+        .navbar {
+            background-color: #FFFD8F !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #333 !important;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #FFFD8F;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        .bottom-nav .nav-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .bottom-nav .nav-link {
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            padding: 5px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .bottom-nav .nav-link:hover {
+            color: #ff6b6b;
+        }
+        
+        .bottom-nav .nav-link i {
+            font-size: 1.5rem;
+            margin-bottom: 2px;
+        }
+        
+        .bottom-nav .nav-link.active {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        
+        .badge-cart {
+            position: absolute;
+            top: -5px;
+            right: 20%;
+            background-color: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            min-width: 20px;
+        }
+        
+        .search-bar {
+            margin: 20px 0;
+        }
+        
+        .search-input {
+            border-radius: 25px;
+            padding: 12px 20px;
+            border: 2px solid #FFFD8F;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .search-input:focus {
+            border-color: #e8eb7a;
+            box-shadow: 0 0 0 0.2rem rgba(255, 253, 143, 0.25);
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff9c4 0%, #FFFD8F 100%);
+            font-size: 5rem;
+            position: relative;
+        }
+        
+        .product-price {
+            color: #ff6b6b;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .btn-primary {
+            background-color: #FFFD8F;
+            border: none;
+            color: #333;
+            font-weight: 600;
+            border-radius: 25px;
+            padding: 10px 30px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #f0ed7f;
+            color: #333;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-danger {
+            border-radius: 25px;
+        }
+        
+        .cart-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .recommendation-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .modal-content {
+            border-radius: 20px;
+        }
+        
+        .checkout-summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .alert {
+            border-radius: 15px;
+        }
+        
+        .welcome-banner {
+            background: linear-gradient(135deg, #FFFD8F 0%, #fff9c4 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .profile-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #ff6b6b;
+        }
+        
+        .input-group-text {
+            background-color: white;
+            border: 2px solid #FFFD8F;
+        }
+        
+        .qty-input {
+            max-width: 80px;
+        }
+        
+        .price-tag {
+            background-color: #fff3cd;
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                🧁 Plumpin
+            </a>
+            <span class="ms-auto text-muted small">Rental Alat Baking Terpercaya</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <div class="welcome-banner">
+                <h4 class="mb-2">Selamat Datang di Plumpin! 👋</h4>
+                <p class="mb-0 text-muted">Temukan dan sewa alat baking berkualitas untuk kebutuhan Anda</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <div class="input-group">
+                    <span class="input-group-text border-end-0" style="border-radius: 25px 0 0 25px;">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control search-input border-start-0" id="searchInput" placeholder="Cari mixer, oven, loyang, spatula, dll..." style="border-left: none;">
+                </div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="mb-5">
+                <h5 class="section-title">
+                    <i class="bi bi-star-fill"></i>Rekomendasi untuk Anda
+                </h5>
+                <div class="row" id="recommendedProducts"></div>
+            </div>
+
+            <!-- All Products -->
+            <div>
+                <h5 class="section-title">
+                    <i class="bi bi-grid-3x3-gap-fill"></i>Semua Alat Baking
+                </h5>
+                <div class="row" id="allProducts"></div>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page">
+            <h3 class="mt-4 mb-4">
+                <i class="bi bi-cart-fill me-2"></i>Keranjang Belanja
+            </h3>
+            <div id="cartItems"></div>
+            <div class="checkout-summary" id="cartSummary"></div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page">
+            <h3 class="mt-4 mb-4">
+                <i class="bi bi-person-fill me-2"></i>Profil Saya
+            </h3>
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                Lengkapi profil Anda untuk mempermudah proses checkout
+            </div>
+            <div class="profile-card">
+                <form id="profileForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="profName" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" class="form-control" id="profEmail" placeholder="contoh@email.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">No. Telepon</label>
+                        <input type="tel" class="form-control" id="profPhone" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Alamat Lengkap Pengiriman</label>
+                        <textarea class="form-control" id="profAddress" rows="3" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan, Kota, Provinsi, Kode Pos"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Metode Pembayaran</label>
+                        <select class="form-control" id="profPayment">
+                            <option value="">Pilih Metode Pembayaran</option>
+                            <option value="Transfer Bank (BCA)">Transfer Bank (BCA)</option>
+                            <option value="Transfer Bank (Mandiri)">Transfer Bank (Mandiri)</option>
+                            <option value="Transfer Bank (BNI)">Transfer Bank (BNI)</option>
+                            <option value="E-Wallet (GoPay)">E-Wallet (GoPay)</option>
+                            <option value="E-Wallet (OVO)">E-Wallet (OVO)</option>
+                            <option value="E-Wallet (DANA)">E-Wallet (DANA)</option>
+                            <option value="COD">Cash on Delivery (COD)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-save me-2"></i>Simpan Profil
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <ul class="nav nav-pills nav-fill">
+            <li class="nav-item">
+                <a class="nav-link active" href="#" onclick="showPage('home')" id="navHome">
+                    <i class="bi bi-house-door-fill"></i>
+                    <span>Beranda</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('cart')" id="navCart">
+                    <i class="bi bi-cart-fill"></i>
+                    <span id="cartBadge"></span>
+                    <span>Keranjang</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" onclick="showPage('profile')" id="navProfile">
+                    <i class="bi bi-person-fill"></i>
+                    <span>Profil</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #FFFD8F;">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-check-circle-fill me-2"></i>Konfirmasi Checkout
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="checkoutDetails"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 25px;">Batal</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmCheckout()">
+                        <i class="bi bi-bag-check me-2"></i>Konfirmasi Pesanan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data produk
+        const products = [
+            {id: 1, name: 'Mixer Stand Professional', description: 'Mixer berdiri dengan 5 kecepatan, kapasitas 5L, cocok untuk mengocok adonan kue dalam jumlah besar', price: 25000, recommended: true, image: '🎛️'},
+            {id: 2, name: 'Oven Listrik Premium 60L', description: 'Oven listrik kapasitas 60L dengan pengatur suhu otomatis 50-250°C dan timer digital', price: 50000, recommended: true, image: '🔥'},
+            {id: 3, name: 'Loyang Kue Set Lengkap', description: 'Set loyang berbagai ukuran (20cm, 24cm, 28cm) anti lengket dengan lapisan teflon premium', price: 15000, recommended: false, image: '🍰'},
+            {id: 4, name: 'Rolling Pin Marble', description: 'Penggilas adonan marmer berkualitas tinggi, berat ideal untuk hasil maksimal', price: 10000, recommended: true, image: '📏'},
+            {id: 5, name: 'Piping Bag Set Premium', description: 'Set kantong semprot dengan 24 spuit berbeda, cocok untuk dekorasi kue profesional', price: 12000, recommended: false, image: '💉'},
+            {id: 6, name: 'Timbangan Digital Presisi', description: 'Timbangan digital presisi hingga 0.1 gram, kapasitas 5kg dengan layar LCD besar', price: 18000, recommended: true, image: '⚖️'},
+            {id: 7, name: 'Whisk Manual Set', description: 'Set pengocok telur manual stainless steel berbagai ukuran (8", 10", 12")', price: 8000, recommended: false, image: '🥄'},
+            {id: 8, name: 'Spatula Silikon Set', description: 'Set 5 spatula silikon food grade tahan panas hingga 230°C dengan berbagai bentuk', price: 13000, recommended: false, image: '🔪'},
+            {id: 9, name: 'Cooling Rack 3 Tingkat', description: 'Rak pendingin kue 3 tingkat berlapis chrome, anti karat, ukuran 40x30cm per tingkat', price: 11000, recommended: false, image: '🎯'},
+            {id: 10, name: 'Cake Turntable Rotating', description: 'Meja putar aluminium untuk menghias kue, rotasi 360° smooth dengan base anti slip', price: 20000, recommended: true, image: '🎪'},
+            {id: 11, name: 'Hand Mixer 250W', description: 'Hand mixer 5 speed dengan turbo function, daya 250W, cocok untuk adonan ringan', price: 22000, recommended: false, image: '🔌'},
+            {id: 12, name: 'Loyang Bolu Tulban 24cm', description: 'Loyang bolu tulban diameter 24cm dengan coating anti lengket premium', price: 9000, recommended: false, image: '🎂'}
+        ];
+
+        // State management
+        let cart = [];
+        let profile = {};
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromLocalStorage();
+            renderProducts();
+            updateCartBadge();
+            loadProfile();
+            
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                searchProducts(e.target.value);
+            });
+        });
+
+        function loadFromLocalStorage() {
+            const storedCart = localStorage.getItem('plumpinCart');
+            const storedProfile = localStorage.getItem('plumpinProfile');
+            
+            if (storedCart) cart = JSON.parse(storedCart);
+            if (storedProfile) profile = JSON.parse(storedProfile);
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('plumpinCart', JSON.stringify(cart));
+            localStorage.setItem('plumpinProfile', JSON.stringify(profile));
+        }
+
+        function renderProducts() {
+            const recommended = products.filter(p => p.recommended);
+            const all = products;
+            
+            document.getElementById('recommendedProducts').innerHTML = recommended.map(p => createProductCard(p)).join('');
+            document.getElementById('allProducts').innerHTML = all.map(p => createProductCard(p)).join('');
+        }
+
+        function createProductCard(product) {
+            return `
+                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                    <div class="card product-card">
+                        <div class="product-img">
+                            ${product.recommended ? '<div class="recommendation-badge">⭐ Rekomendasi</div>' : ''}
+                            ${product.image}
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title mb-2">${product.name}</h5>
+                            <p class="card-text text-muted small mb-3">${product.description}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="product-price">Rp ${product.price.toLocaleString()}</div>
+                                    <small class="text-muted">per hari</small>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})">
+                                    <i class="bi bi-cart-plus me-1"></i>Tambah
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function searchProducts(query) {
+            if (!query.trim()) {
+                renderProducts();
+                return;
+            }
+            
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(query.toLowerCase()) ||
+                p.description.toLowerCase().includes(query.toLowerCase())
+            );
+            
+            if (filtered.length === 0) {
+                document.getElementById('allProducts').innerHTML = `
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <i class="bi bi-search"></i>
+                            <h5>Tidak ada hasil ditemukan</h5>
+                            <p class="text-muted">Coba kata kunci lain atau lihat semua produk</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('allProducts').innerHTML = filtered.map(p => createProductCard(p)).join('');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+                showAlert(`Jumlah ${product.name} ditambahkan! 📦`, 'info');
+            } else {
+                cart.push({...product, quantity: 1, days: 1});
+                showAlert(`${product.name} berhasil ditambahkan ke keranjang! 🎉`, 'success');
+            }
+            
+            saveToLocalStorage();
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cartBadge');
+            if (totalItems > 0) {
+                badge.innerHTML = `<span class="badge-cart">${totalItems}</span>`;
+            } else {
+                badge.innerHTML = '';
+            }
+        }
+
+        function renderCart() {
+            const cartContainer = document.getElementById('cartItems');
+            const summaryContainer = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-cart-x"></i>
+                        <h5>Keranjang Masih Kosong</h5>
+                        <p class="text-muted">Yuk, mulai tambahkan alat baking yang Anda butuhkan!</p>
+                        <button class="btn btn-primary mt-3" onclick="showPage('home')">
+                            <i class="bi bi-shop me-2"></i>Mulai Belanja
+                        </button>
+                    </div>
+                `;
+                summaryContainer.innerHTML = '';
+                return;
+            }
+            
+            cartContainer.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="row align-items-center">
+                        <div class="col-2 text-center" style="font-size: 3rem;">${item.image}</div>
+                        <div class="col-10 col-md-4">
+                            <h6 class="mb-1 fw-bold">${item.name}</h6>
+                            <div class="price-tag">
+                                <small class="text-muted">Rp ${item.price.toLocaleString()}/hari</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2 mt-2 mt-md-0">
+                            <label class="form-label small fw-semibold">Jumlah</label>
+                            <div class="input-group input-group-sm">
+                                <button class="btn btn-outline-secondary" onclick="updateQuantity(${index}, -1)">
+                                    <i class="bi bi-dash"></i>
+                                </button>
+                                <input type="number" class="form-control text-center qty-input" value="${item.quantity}" min="1" onchange="setQuantity(${index}, this.value)">
+                                <button class="btn btn-outline-secondary" onclick="updateQuantity(${index}, 1)">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-2 mt-2 mt-md-0">
+                            <label class="form-label small fw-semibold">Durasi</label>
+                            <div class="input-group input-group-sm">
+                                <input type="number" class="form-control text-center" value="${item.days}" min="1" onchange="setDays(${index}, this.value)">
+                                <span class="input-group-text">hari</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2 mt-2 mt-md-0 text-end">
+                            <small class="text-muted d-block">Subtotal</small>
+                            <strong class="product-price">Rp ${(item.price * item.quantity * item.days).toLocaleString()}</strong>
+                        </div>
+                        <div class="col-6 col-md-2 mt-2 mt-md-0 text-end">
+                            <button class="btn btn-danger btn-sm" onclick="removeFromCart(${index})" title="Hapus dari keranjang">
+                                <i class="bi bi-trash me-1"></i>Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity * item.days), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const maxDays = Math.max(...cart.map(item => item.days));
+            
+            summaryContainer.innerHTML = `
+                <h5 class="mb-3 fw-bold">
+                    <i class="bi bi-receipt me-2"></i>Ringkasan Belanja
+                </h5>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <div class="p-3 bg-white rounded text-center">
+                            <i class="bi bi-box-seam text-primary fs-4"></i>
+                            <div class="fw-bold mt-2">${totalItems} Item</div>
+                            <small class="text-muted">Total Barang</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 bg-white rounded text-center">
+                            <i class="bi bi-calendar-check text-success fs-4"></i>
+                            <div class="fw-bold mt-2">${maxDays} Hari</div>
+                            <small class="text-muted">Durasi Maksimal</small>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-3 align-items-center">
+                    <h5 class="mb-0">Total Pembayaran:</h5>
+                    <h4 class="product-price mb-0">Rp ${total.toLocaleString()}</h4>
+                </div>
+                <button class="btn btn-primary w-100 py-3" onclick="checkout()">
+                    <i class="bi bi-check-circle me-2"></i>Checkout Sekarang
+                </button>
+            `;
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity = Math.max(1, cart[index].quantity + change);
+            saveToLocalStorage();
+            renderCart();
+            updateCartBadge();
+        }
+
+        function setQuantity(index, value) {
+            cart[index].quantity = Math.max(1, parseInt(value) || 1);
+            saveToLocalStorage();
+            renderCart();
+            updateCartBadge();
+        }
+
+        function setDays(index, value) {
+            cart[index].days = Math.max(1, parseInt(value) || 1);
+            saveToLocalStorage();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            const itemName = cart[index].name;
+            cart.splice(index, 1);
+            saveToLocalStorage();
+            renderCart();
+            updateCartBadge();
+            showAlert(`${itemName} telah dihapus dari keranjang`, 'info');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showAlert('Keranjang Anda kosong! Tambahkan produk terlebih dahulu.', 'warning');
+                return;
+            }
+            
+            // Check if profile is complete
+            if (!profile.name || !profile.address || !profile.payment) {
+                showAlert('Silakan lengkapi profil Anda terlebih dahulu untuk melanjutkan checkout! 📝', 'warning');
+                showPage('profile');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity * item.days), 0);
+            const today = new Date();
+            const deliveryDate = new Date(today);
+            deliveryDate.setDate(deliveryDate.getDate() + 3);
+            
+            const returnDate = new Date(deliveryDate);
+            const maxDays = Math.max(...cart.map(item => item.days));
+            returnDate.setDate(returnDate.getDate() + maxDays);
+            
+            document.getElementById('checkoutDetails').innerHTML = `
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <strong>Pesanan Anda siap diproses!</strong>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 border rounded">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-person-fill text-primary me-2"></i>Informasi Pemesan
+                            </h6>
+                            <p class="mb-1"><strong>Nama:</strong> ${profile.name}</p>
+                            <p class="mb-1"><strong>Email:</strong> ${profile.email || '-'}</p>
+                            <p class="mb-0"><strong>No. HP:</strong> ${profile.phone || '-'}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 border rounded">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-credit-card text-warning me-2"></i>Metode Pembayaran
+                            </h6>
+                            <p class="mb-0">${profile.payment}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4 p-3 border rounded">
+                    <h6 class="fw-bold mb-2">
+                        <i class="bi bi-geo-alt-fill text-danger me-2"></i>Alamat Pengiriman
+                    </h6>
+                    <p class="mb-0">${profile.address}</p>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-truck text-success me-2"></i>Tanggal Pengiriman
+                            </h6>
+                            <p class="mb-0 fw-bold text-success">${deliveryDate.toLocaleDateString('id-ID', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'})}</p>
+                            <small class="text-muted">Estimasi 3 hari kerja</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="p-3 bg-light rounded">
+                            <h6 class="fw-bold mb-2">
+                                <i class="bi bi-arrow-return-left text-primary me-2"></i>Tanggal Pengembalian
+                            </h6>
+                            <p class="mb-0 fw-bold text-primary">${returnDate.toLocaleDateString('id-ID', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'})}</p>
+                            <small class="text-muted">Sesuai durasi sewa maksimal</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-cart-check me-2"></i>Rincian Pesanan
+                </h6>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Barang</th>
+                                <th class="text-center">Qty</th>
+                                <th class="text-center">Durasi</th>
+                                <th class="text-end">Harga/hari</th>
+                                <th class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${cart.map(item => `
+                                <tr>
+                                    <td>
+                                        <span style="font-size: 1.5rem;">${item.image}</span>
+                                        <strong>${item.name}</strong>
+                                    </td>
+                                    <td class="text-center">${item.quantity}x</td>
+                                    <td class="text-center">${item.days} hari</td>
+                                    <td class="text-end">Rp ${item.price.toLocaleString()}</td>
+                                    <td class="text-end"><strong>Rp ${(item.price * item.quantity * item.days).toLocaleString()}</strong></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="alert alert-warning mt-3">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <small><strong>Penting:</strong> Barang akan dikirim dalam kondisi bersih dan siap pakai. Harap kembalikan dalam kondisi yang sama untuk menghindari biaya tambahan.</small>
+                </div>
+                
+                <hr>
+                
+                <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                    <h5 class="mb-0 fw-bold">Total Pembayaran:</h5>
+                    <h3 class="product-price mb-0">Rp ${total.toLocaleString()}</h3>
+                </div>
+            `;
+            
+            new bootstrap.Modal(document.getElementById('checkoutModal')).show();
+        }
+
+        function confirmCheckout() {
+            const orderNumber = 'PLM' + Date.now();
+            const today = new Date();
+            const deliveryDate = new Date(today);
+            deliveryDate.setDate(deliveryDate.getDate() + 3);
+            
+            showAlert(`
+                <div class="text-center">
+                    <i class="bi bi-check-circle-fill" style="font-size: 3rem; color: #28a745;"></i>
+                    <h5 class="mt-3 mb-2">Pesanan Berhasil Dibuat! 🎉</h5>
+                    <p class="mb-2">Nomor Pesanan: <strong>${orderNumber}</strong></p>
+                    <p class="mb-0">Estimasi pengiriman: <strong>${deliveryDate.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}</strong></p>
+                </div>
+            `, 'success');
+            
+            cart = [];
+            saveToLocalStorage();
+            updateCartBadge();
+            renderCart();
+            bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+            
+            setTimeout(() => {
+                showPage('home');
+            }, 3000);
+        }
+
+        function loadProfile() {
+            if (profile.name) {
+                document.getElementById('profName').value = profile.name;
+            }
+            if (profile.email) {
+                document.getElementById('profEmail').value = profile.email;
+            }
+            if (profile.phone) {
+                document.getElementById('profPhone').value = profile.phone;
+            }
+            if (profile.address) {
+                document.getElementById('profAddress').value = profile.address;
+            }
+            if (profile.payment) {
+                document.getElementById('profPayment').value = profile.payment;
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            profile = {
+                name: document.getElementById('profName').value,
+                email: document.getElementById('profEmail').value,
+                phone: document.getElementById('profPhone').value,
+                address: document.getElementById('profAddress').value,
+                payment: document.getElementById('profPayment').value
+            };
+            
+            saveToLocalStorage();
+            showAlert('Profil berhasil disimpan! ✅', 'success');
+        });
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName + 'Page').classList.add('active');
+            
+            // Update bottom nav active state
+            document.querySelectorAll('.bottom-nav .nav-link').forEach(link => link.classList.remove('active'));
+            
+            if (pageName === 'home') {
+                document.getElementById('navHome').classList.add('active');
+            } else if (pageName === 'cart') {
+                document.getElementById('navCart').classList.add('active');
+                renderCart();
+            } else if (pageName === 'profile') {
+                document.getElementById('navProfile').classList.add('active');
+                loadProfile();
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3`;
+            alertDiv.style.zIndex = '9999';
+            alertDiv.style.minWidth = '300px';
+            alertDiv.style.maxWidth = '90%';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
